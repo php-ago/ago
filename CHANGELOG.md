@@ -1,5 +1,9 @@
 # Release Notes
 
+## v4.3.4 (2026-12-02)
+
+- 🐛 CI now runs checks on all PHP versions. Before, it was running all of them only on the same version.
+
 ## v4.3.3 (2026-11-23)
 
 - 🐛 Setting a translation overwrite to '' had no effect, so you couldn't blank out a word such as the suffix. Closes [#66](https://github.com/php-ago/ago/issues/66) by [@OpenDeernet](https://github.com/OpenDeernet).

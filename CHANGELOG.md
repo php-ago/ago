@@ -1,5 +1,7 @@
 # Release Notes
 
+## v4.3.5 (2026-12-15)
+
 ## v4.3.4 (2026-12-02)
 
 - 🐛 CI now runs checks on all PHP versions. Before, it was running all of them only on the same version.

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Serhii\Ago;
 
+// use InvalidArgumentException;
+
 final class Config
 {
     public string $lang;
@@ -29,7 +31,18 @@ final class Config
      */
     public function __construct(string|null $lang = null, array|null $overwrites = null)
     {
-        $this->lang = $lang ?? Lang::EN;
+        $resolvedLang = $lang ?? Lang::EN;
+
+        if (!Lang::isSupported($resolvedLang)) {
+            // This deprecation will be replaced with an exception in v5.0.0
+            // throw new InvalidArgumentException("[Ago]: Unsupported language: {$resolvedLang}");
+            trigger_error(
+                "[Ago]: Unsupported language '{$resolvedLang}' is deprecated and will throw an exception in v5.0.0",
+                E_USER_DEPRECATED,
+            );
+        }
+
+        $this->lang = $resolvedLang;
         $this->hasCustomLang = $lang !== null;
         $this->overwrites = $overwrites ?? [];
         $this->hasCustomOverwrites = $overwrites !== null;

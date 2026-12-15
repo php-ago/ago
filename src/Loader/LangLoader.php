@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Serhii\Ago\Loader;
 
 use RuntimeException;
+use Serhii\Ago\Lang;
 use Serhii\Ago\LangSet;
 
 final class LangLoader
@@ -16,9 +17,15 @@ final class LangLoader
     /**
      * Loads translations for the given language from the
      * language directory.
+     *
+     * @throws RuntimeException
      */
     public function load(string $lang): LangSet
     {
+        if (!Lang::isSupported($lang)) {
+            throw new RuntimeException("[Ago]: Unsupported language: {$lang}");
+        }
+
         $path = "{$this->langDir}/{$lang}.php";
 
         if (!file_exists($path)) {

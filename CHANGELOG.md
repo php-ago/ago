@@ -2,6 +2,8 @@
 
 ## v4.3.5 (2026-12-15)
 
+- 🐛 Reject unsupported language codes in `LangLoader` before loading translation files, preventing path traversal via `require`, and emit a deprecation notice in `Config` (will throw in v5.0.0). Closes [#60](https://github.com/php-ago/ago/issues/60) by [@SerhiiCho](https://github.com/SerhiiCho).
+
 ## v4.3.4 (2026-12-02)
 
 - 🐛 CI now runs checks on all PHP versions. Before, it was running all of them only on the same version.

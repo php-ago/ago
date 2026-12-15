@@ -13,6 +13,20 @@ final class Lang
     public const DE = 'de'; // German
     public const ZH = 'zh'; // Chinese
 
+    public const SUPPORTED = [
+        self::EN,
+        self::RU,
+        self::UK,
+        self::NL,
+        self::DE,
+        self::ZH,
+    ];
+
+    public static function isSupported(string $lang): bool
+    {
+        return in_array($lang, self::SUPPORTED, true);
+    }
+
     /**
      * @see https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
      *

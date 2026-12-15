@@ -3,6 +3,7 @@
 ## v4.3.5 (2026-12-16)
 
 - 🐛 Reject unsupported language codes in `LangLoader` before loading translation files, preventing path traversal via `require`, and emit a deprecation notice in `Config` (will throw in v5.0.0). Closes [#60](https://github.com/php-ago/ago/issues/60) by [@SerhiiCho](https://github.com/SerhiiCho).
+- 🐛 Month and year counts no longer depend on the current month or leap year. Fixed average Gregorian lengths are used now, so the same time span always gives the same result. Closes [#63](https://github.com/php-ago/ago/issues/63) by [@SerhiiCho](https://github.com/SerhiiCho).
 
 ## v4.3.4 (2026-12-02)
 

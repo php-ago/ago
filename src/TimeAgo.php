@@ -175,8 +175,6 @@ final class TimeAgo
 
     /**
      * @return array{LangForm,int}
-     *
-     * @throws RuntimeException
      */
     private function findLangForm(LangSet $langSet, int $timeInSec): array
     {

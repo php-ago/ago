@@ -1,5 +1,9 @@
 # Release Notes
 
+## v4.3.6 (2026-12-16)
+
+- 🐛 Fix Russian and Ukrainian plural forms for numbers ending in 11-14 (like 111-114). Closes [#62](https://github.com/php-ago/ago/issues/62) by [@SerhiiCho](https://github.com/SerhiiCho).
+
 ## v4.3.5 (2026-12-15)
 
 - 🐛 Reject unsupported language codes in `LangLoader` before loading translation files, preventing path traversal via `require`, and emit a deprecation notice in `Config` (will throw in v5.0.0). Closes [#60](https://github.com/php-ago/ago/issues/60) by [@SerhiiCho](https://github.com/SerhiiCho).

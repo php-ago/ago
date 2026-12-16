@@ -9,6 +9,8 @@ use Serhii\Ago\Rule;
  */
 return static function (int $num): array {
     $end = $num % 10;
+    $lastTwo = $num % 100;
+    $isTeen = $lastTwo >= 11 && $lastTwo <= 14;
 
     return [
         'en,nl,de' => new Rule(
@@ -20,10 +22,10 @@ return static function (int $num): array {
         ),
         'ru,uk' => new Rule(
             zero: $num === 0,
-            one: $num === 1 || ($num > 20 && $end === 1),
+            one: $end === 1 && !$isTeen,
             two: $num === 2,
-            few: ($end === 2 || $end === 3 || $end === 4) && ($num < 10 || $num > 20),
-            many: ($num >= 5 && $num <= 20) || $end === 0 || $end >= 5,
+            few: $end >= 2 && $end <= 4 && !$isTeen,
+            many: $isTeen || $end === 0 || $end >= 5,
         ),
         'zh' => new Rule(),
     ];

@@ -50,7 +50,7 @@ final class EnglishTest extends TestCase
             ['-7 days', '1 week ago'],
             ['-2 weeks', '2 weeks ago'],
             ['-1 month', '1 month ago'],
-            ['-2 months', '2 months ago'],
+            ['-60 days', '2 months ago'],
             ['-11 months', '11 months ago'],
             ['-12 months', '1 year ago'],
             ['-5 years', '5 years ago'],

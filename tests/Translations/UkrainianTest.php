@@ -66,7 +66,7 @@ final class UkrainianTest extends TestCase
             ['-7 days', '1 тиждень тому'],
             ['-2 weeks', '2 тижні тому'],
             ['-1 months', '1 місяць тому'],
-            ['-2 months', '2 місяці тому'],
+            ['-60 days', '2 місяці тому'],
             ['-11 months', '11 місяців тому'],
             ['-12 months', '1 рік тому'],
             ['-5 years', '5 років тому'],

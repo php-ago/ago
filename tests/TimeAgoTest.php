@@ -53,7 +53,7 @@ final class TimeAgoTest extends TestCase
             ['-7 days', '1 week ago', [], Lang::EN],
             ['-2 weeks', '2 недели назад', [], Lang::RU],
             ['-1 months', '1 month', [Option::NO_SUFFIX], Lang::EN],
-            ['-2 months', '2 months ago', [], Lang::EN],
+            ['-60 days', '2 months ago', [], Lang::EN],
             ['-11 months', '11 months ago', [], Lang::EN],
             ['-12 months', '1 year ago', [], Lang::EN],
             ['-5 years', '5 years ago', [], Lang::EN],

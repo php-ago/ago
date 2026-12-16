@@ -50,7 +50,7 @@ final class ChineseTest extends TestCase
             ['-7 days', '1周前'],
             ['-2 weeks', '2周前'],
             ['-1 month', '1个月前'],
-            ['-2 months', '2个月前'],
+            ['-60 days', '2个月前'],
             ['-11 months', '11个月前'],
             ['-12 months', '1年前'],
             ['-5 years', '5年前'],

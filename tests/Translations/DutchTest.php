@@ -47,7 +47,7 @@ final class DutchTest extends TestCase
             ['-7 days', '1 week geleden'],
             ['-2 weeks', '2 weken geleden'],
             ['-1 months', '1 maand geleden'],
-            ['-2 months', '2 maanden geleden'],
+            ['-60 days', '2 maanden geleden'],
             ['-11 months', '11 maanden geleden'],
             ['-12 months', '1 jaar geleden'],
             ['-5 years', '5 jaar geleden'],

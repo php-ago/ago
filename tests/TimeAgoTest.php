@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Serhii\Tests;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Serhii\Ago\Config;
 use Serhii\Ago\Lang;
@@ -52,7 +53,7 @@ final class TimeAgoTest extends TestCase
             ['-7 days', '1 week ago', [], Lang::EN],
             ['-2 weeks', '2 недели назад', [], Lang::RU],
             ['-1 months', '1 month', [Option::NO_SUFFIX], Lang::EN],
-            ['-2 months', '2 months ago', [], Lang::EN],
+            ['-60 days', '2 months ago', [], Lang::EN],
             ['-11 months', '11 months ago', [], Lang::EN],
             ['-12 months', '1 year ago', [], Lang::EN],
             ['-5 years', '5 years ago', [], Lang::EN],
@@ -74,7 +75,16 @@ final class TimeAgoTest extends TestCase
     public static function providerForDateEdges(): array
     {
         return [
+            ['-90 seconds', '1 minute ago'],
+            ['-1 hour -30 minutes', '1 hour ago'],
+            ['-3 days -12 hours', '3 days ago'],
+            ['-11 days', '1 week ago'],
+            ['-28 days', '1 month ago'],
             ['-31 days', '1 month ago'],
+            ['-46 days', '1 month ago'],
+            ['-364 days', '11 months ago'],
+            ['-365 days', '1 year ago'],
+            ['-548 days', '1 year ago'],
             ['yesterday', '1 day ago'],
             ['1 year', '1 year'],
         ];
@@ -180,6 +190,26 @@ final class TimeAgoTest extends TestCase
 
         Lang::set(Lang::EN);
         $this->assertSame('5 minutes ago', TimeAgo::trans('-5 minutes'));
+    }
+
+    #[DataProvider('providerForTimestampOverflow')]
+    public function testExtremePastTimestampThrowsInvalidArgument(int $timestamp): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        TimeAgo::trans($timestamp);
+    }
+
+    public static function providerForTimestampOverflow(): array
+    {
+        return [
+            [PHP_INT_MIN],
+            [PHP_INT_MIN + 1],
+        ];
+    }
+
+    public function testMaxTimestampReturnsValidOutput(): void
+    {
+        $this->assertMatchesRegularExpression('/^\d+ years$/', TimeAgo::trans(PHP_INT_MAX));
     }
 
     public function testEmptyStringOverwriteDoesNotKeepDefaultAndNullLeavesIt(): void

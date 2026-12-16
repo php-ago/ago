@@ -38,7 +38,7 @@ final class GermanTest extends TestCase
             ['-7 days', 'Vor 1 Woche'],
             ['-2 weeks', 'Vor 2 Wochen'],
             ['-1 month', 'Vor 1 Monat'],
-            ['-2 months', 'Vor 2 Monaten'],
+            ['-60 days', 'Vor 2 Monaten'],
             ['-11 months', 'Vor 11 Monaten'],
             ['-12 months', 'Vor 1 Jahr'],
             ['-5 years', 'Vor 5 Jahren'],

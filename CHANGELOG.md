@@ -1,5 +1,11 @@
 # Release Notes
 
+## v4.3.6 (2026-12-16)
+
+- 🐛 Fix Russian and Ukrainian plural forms for numbers ending in 11-14 (like 111-114). Closes [#62](https://github.com/php-ago/ago/issues/62) by [@SerhiiCho](https://github.com/SerhiiCho).
+- 🐛 Throw `InvalidArgumentException` instead of `TypeError` for timestamps too far in the past to fit in an integer difference. Closes [#64](https://github.com/php-ago/ago/issues/64) by [@SerhiiCho](https://github.com/SerhiiCho).
+- 🐛 Round down months and years instead of rounding to the nearest whole number (using 30-day months and 365-day years), matching minutes, hours, days, and weeks. Closes [#65](https://github.com/php-ago/ago/issues/65) by [@SerhiiCho](https://github.com/SerhiiCho).
+
 ## v4.3.5 (2026-12-15)
 
 - 🐛 Reject unsupported language codes in `LangLoader` before loading translation files, preventing path traversal via `require`, and emit a deprecation notice in `Config` (will throw in v5.0.0). Closes [#60](https://github.com/php-ago/ago/issues/60) by [@SerhiiCho](https://github.com/SerhiiCho).

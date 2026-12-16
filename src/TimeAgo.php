@@ -97,6 +97,7 @@ final class TimeAgo
      *
      * @throws MissingRuleException
      * @throws InvalidOptionsException
+     * @throws InvalidArgumentException
      * @throws RuntimeException
      */
     private function handle(int $dateTime, array $options): string
@@ -152,9 +153,18 @@ final class TimeAgo
         return trim($finalOutput);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function computeTimeDifference(int $dateTime): int
     {
-        $diff = time() - $dateTime;
+        $now = time();
+
+        if ($dateTime < PHP_INT_MIN + $now) {
+            throw new InvalidArgumentException('[Ago]: Timestamp is out of supported range');
+        }
+
+        $diff = $now - $dateTime;
 
         if ($diff < 0) {
             $this->enableUpcomingOption();

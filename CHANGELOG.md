@@ -3,6 +3,7 @@
 ## v4.3.6 (2026-12-16)
 
 - 🐛 Fix Russian and Ukrainian plural forms for numbers ending in 11-14 (like 111-114). Closes [#62](https://github.com/php-ago/ago/issues/62) by [@SerhiiCho](https://github.com/SerhiiCho).
+- 🐛 Throw `InvalidArgumentException` instead of `TypeError` for timestamps too far in the past to fit in an integer difference. Closes [#64](https://github.com/php-ago/ago/issues/64) by [@SerhiiCho](https://github.com/SerhiiCho).
 
 ## v4.3.5 (2026-12-15)
 

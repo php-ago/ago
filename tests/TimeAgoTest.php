@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Serhii\Tests;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Serhii\Ago\Config;
 use Serhii\Ago\Lang;
@@ -180,6 +181,26 @@ final class TimeAgoTest extends TestCase
 
         Lang::set(Lang::EN);
         $this->assertSame('5 minutes ago', TimeAgo::trans('-5 minutes'));
+    }
+
+    #[DataProvider('providerForTimestampOverflow')]
+    public function testExtremePastTimestampThrowsInvalidArgument(int $timestamp): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        TimeAgo::trans($timestamp);
+    }
+
+    public static function providerForTimestampOverflow(): array
+    {
+        return [
+            [PHP_INT_MIN],
+            [PHP_INT_MIN + 1],
+        ];
+    }
+
+    public function testMaxTimestampReturnsValidOutput(): void
+    {
+        $this->assertMatchesRegularExpression('/^\d+ years$/', TimeAgo::trans(PHP_INT_MAX));
     }
 
     public function testEmptyStringOverwriteDoesNotKeepDefaultAndNullLeavesIt(): void

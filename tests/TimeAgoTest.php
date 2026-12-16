@@ -75,7 +75,16 @@ final class TimeAgoTest extends TestCase
     public static function providerForDateEdges(): array
     {
         return [
+            ['-90 seconds', '1 minute ago'],
+            ['-1 hour -30 minutes', '1 hour ago'],
+            ['-3 days -12 hours', '3 days ago'],
+            ['-11 days', '1 week ago'],
+            ['-28 days', '1 month ago'],
             ['-31 days', '1 month ago'],
+            ['-46 days', '1 month ago'],
+            ['-364 days', '11 months ago'],
+            ['-365 days', '1 year ago'],
+            ['-548 days', '1 year ago'],
             ['yesterday', '1 day ago'],
             ['1 year', '1 year'],
         ];

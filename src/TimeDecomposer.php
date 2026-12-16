@@ -10,11 +10,8 @@ final class TimeDecomposer
     private const HOUR = self::MINUTE * 60;
     private const DAY = self::HOUR * 24;
     private const WEEK = self::DAY * 7;
-
-    // Average Gregorian month/year lengths
-    // (365.2425 days / 12 and 365.2425 days)
-    private const MONTH = 2_629_746;
-    private const YEAR = self::MONTH * 12;
+    private const MONTH = self::DAY * 30;
+    private const YEAR = self::DAY * 365;
 
     public function calculateTimeNum(int $timeInSec): TimeNumber
     {
@@ -24,8 +21,8 @@ final class TimeDecomposer
             hours: (int) floor($timeInSec / self::HOUR),
             days: (int) floor($timeInSec / self::DAY),
             weeks: (int) floor($timeInSec / self::WEEK),
-            months: (int) round($timeInSec / self::MONTH),
-            years: (int) round($timeInSec / self::YEAR),
+            months: (int) floor($timeInSec / self::MONTH),
+            years: (int) floor($timeInSec / self::YEAR),
         );
     }
 }

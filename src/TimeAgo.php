@@ -201,12 +201,8 @@ final class TimeAgo
                 return [$langSet->day, $timeNum->days];
             case $timeNum->weeks < 4:
                 return [$langSet->week, $timeNum->weeks];
-            case $timeNum->months < 12:
-                if ($timeNum->months === 0) {
-                    return [$langSet->month, 1];
-                }
-
-                return [$langSet->month, $timeNum->months];
+            case $timeNum->years === 0:
+                return [$langSet->month, max(1, min($timeNum->months, 11))];
         }
 
         return [$langSet->year, $timeNum->years];

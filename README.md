@@ -27,14 +27,6 @@ This package is well tested, optimized and already used in many production apps.
 composer require serhii/ago
 ```
 
-## License
-
-The Ago project is licensed under the [MIT License](https://github.com/php-ago/ago/blob/master/LICENSE)
-
-## Contribute
-
-If you use Docker instead of Podman, just replace `podman` with `docker` in commands below:
-
 ### Build an Image
 
 To build an image, navigate to the root of project and run this:.
@@ -70,3 +62,7 @@ After you are done working on a project, you can cleanup and run the command bel
 ```bash
 podman-compose down
 ```
+
+## Contribute
+
+If you use Docker instead of Podman, just replace `podman` with `docker` in commands below:

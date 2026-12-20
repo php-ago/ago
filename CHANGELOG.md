@@ -2,6 +2,7 @@
 
 ## v5.0.0 (2026-12-20)
 
+- 💥 BREAKING CHANGE! Drop support for PHP `8.1` and `8.2` (requires PHP `^8.3`).
 - 💥 BREAKING CHANGE! Unsupported language codes now throw `InvalidArgumentException` in `Config` instead of triggering a deprecation. Closes [#69](https://github.com/php-ago/ago/issues/69) by [@SerhiiCho](https://github.com/SerhiiCho).
 - 💥 BREAKING CHANGE! Remove `Option::RESET_CONF`. Use `TimeAgo::reconfigure()` or the new immutable `Ago` class instead.
 - ✨ Add immutable `Ago` class for instance-scoped configuration in long-running PHP workers, with `TimeAgo` delegating to it as a static facade. Closes [#61](https://github.com/php-ago/ago/issues/61) by [@SerhiiCho](https://github.com/SerhiiCho).

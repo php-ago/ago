@@ -226,4 +226,14 @@ final class TimeAgoTest extends TestCase
         ));
         $this->assertSame('2 days ago', TimeAgo::trans('-2 days'));
     }
+
+    public function testMutatingConfigAfterReconfigureDoesNotAffectTimeAgo(): void
+    {
+        $config = new Config(lang: Lang::EN);
+        TimeAgo::reconfigure($config);
+
+        $config->lang = Lang::RU;
+
+        $this->assertSame('5 minutes ago', TimeAgo::trans('-5 minutes'));
+    }
 }

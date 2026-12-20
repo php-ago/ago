@@ -1,6 +1,6 @@
 # Release Notes
 
-## v5.0.0 (2026-12-21)
+## v5.0.0 (2026-12-20)
 
 - 💥 BREAKING CHANGE! Unsupported language codes now throw `InvalidArgumentException` in `Config` instead of triggering a deprecation. Closes [#69](https://github.com/php-ago/ago/issues/69) by [@SerhiiCho](https://github.com/SerhiiCho).
 - 💥 BREAKING CHANGE! Remove `Option::RESET_CONF`. Use `TimeAgo::reconfigure()` or the new immutable `Ago` class instead.

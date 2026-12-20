@@ -6,14 +6,14 @@ namespace Serhii\Ago;
 
 final class Lang
 {
-    public const EN = 'en'; // English
-    public const RU = 'ru'; // Russian
-    public const UK = 'uk'; // Ukrainian
-    public const NL = 'nl'; // Dutch
-    public const DE = 'de'; // German
-    public const ZH = 'zh'; // Chinese
+    public const string EN = 'en'; // English
+    public const string RU = 'ru'; // Russian
+    public const string UK = 'uk'; // Ukrainian
+    public const string NL = 'nl'; // Dutch
+    public const string DE = 'de'; // German
+    public const string ZH = 'zh'; // Chinese
 
-    public const SUPPORTED = [
+    public const array SUPPORTED = [
         self::EN,
         self::RU,
         self::UK,

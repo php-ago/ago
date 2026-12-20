@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Serhii\Ago;
 
-// use InvalidArgumentException;
+use InvalidArgumentException;
 
 final class Config
 {
@@ -34,12 +34,7 @@ final class Config
         $resolvedLang = $lang ?? Lang::EN;
 
         if (!Lang::isSupported($resolvedLang)) {
-            // This deprecation will be replaced with an exception in v5.0.0
-            // throw new InvalidArgumentException("[Ago]: Unsupported language: {$resolvedLang}");
-            trigger_error(
-                "[Ago]: Unsupported language '{$resolvedLang}' is deprecated and will throw an exception in v5.0.0",
-                E_USER_DEPRECATED,
-            );
+            throw new InvalidArgumentException("[Ago]: Unsupported language: {$resolvedLang}");
         }
 
         $this->lang = $resolvedLang;

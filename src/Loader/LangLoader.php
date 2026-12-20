@@ -8,9 +8,9 @@ use RuntimeException;
 use Serhii\Ago\Lang;
 use Serhii\Ago\LangSet;
 
-final class LangLoader
+final readonly class LangLoader
 {
-    public function __construct(private readonly string $langDir)
+    public function __construct(private string $langDir)
     {
     }
 

@@ -6,12 +6,12 @@ namespace Serhii\Ago;
 
 final class TimeDecomposer
 {
-    private const MINUTE = 60;
-    private const HOUR = self::MINUTE * 60;
-    private const DAY = self::HOUR * 24;
-    private const WEEK = self::DAY * 7;
-    private const MONTH = self::DAY * 30;
-    private const YEAR = self::DAY * 365;
+    private const int MINUTE = 60;
+    private const int HOUR = self::MINUTE * 60;
+    private const int DAY = self::HOUR * 24;
+    private const int WEEK = self::DAY * 7;
+    private const int MONTH = self::DAY * 30;
+    private const int YEAR = self::DAY * 365;
 
     public function calculateTimeNum(int $timeInSec): TimeNumber
     {

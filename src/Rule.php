@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Serhii\Ago;
 
-final class Rule
+final readonly class Rule
 {
-    public readonly bool $zero;
-    public readonly bool $one;
-    public readonly bool $two;
-    public readonly bool $few;
-    public readonly bool $many;
+    public bool $zero;
+    public bool $one;
+    public bool $two;
+    public bool $few;
+    public bool $many;
 
     /**
      * This property is a default one for all the rules.

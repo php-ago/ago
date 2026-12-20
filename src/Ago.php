@@ -12,12 +12,12 @@ use Serhii\Ago\Exceptions\MissingRuleException;
 use Serhii\Ago\Loader\LangLoader;
 use Serhii\Ago\Loader\RuleLoader;
 
-final class Ago
+final readonly class Ago
 {
-    private readonly Config $config;
-    private readonly LangLoader $langLoader;
-    private readonly RuleLoader $ruleLoader;
-    private readonly TimeDecomposer $timeDecomposer;
+    private Config $config;
+    private LangLoader $langLoader;
+    private RuleLoader $ruleLoader;
+    private TimeDecomposer $timeDecomposer;
 
     public function __construct(Config|null $config = null)
     {

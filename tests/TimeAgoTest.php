@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Serhii\Tests;
 
 use InvalidArgumentException;
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Serhii\Ago\Config;
 use Serhii\Ago\Lang;
@@ -15,6 +16,7 @@ use Serhii\Ago\TimeAgo;
 
 final class TimeAgoTest extends TestCase
 {
+    #[Override]
     public function tearDown(): void
     {
         TimeAgo::reconfigure();
